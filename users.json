@@ -1,0 +1,17 @@
+[
+  {
+    "fullname": "Henry Travis",
+    "username": "htravis",
+    "password_md5": "tricell"
+  },
+  {
+    "fullname": "Thomas Travis",
+    "username": "ttravis",
+    "password_md5": "6e80b274c431057e937d7a5b67520421"
+  },
+  {
+    "fullname": "Albert Wesker",
+    "username": "awesker",
+    "password_md5": "784d5f4702165243bc50b57e7d6928e0"
+  }
+]

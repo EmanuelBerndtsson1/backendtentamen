@@ -1,0 +1,88 @@
+<html>
+
+<head>
+
+<script language="JavaScript" src="scripts/MD5.js"></script>
+<script language="JavaScript">
+document.addEventListener("keypress", event =>
+{
+	if(event.key =="t")
+	{
+		document.getElementById("loginLayer").style.display = "block";
+	}
+});
+function hashing()
+{
+	document.loginform.password.value = hex_md5(document.loginform.password.value);
+}
+function loginFormCheck()
+{
+	if(document.loginform.employeecode.value=="" || document.loginform.employeecode.value.indexOf("-")==-1)
+	{
+		alert("You must give a valid Employee Code!");
+		return false;
+	}
+	if(document.loginform.password.value=="")
+	{
+		alert("You must give a Password!");
+		return false;
+	}
+}
+</script>
+
+<link rel="stylesheet" href="css/index.css" /><!-- Gemensam CSS -->
+<style type="text/css">
+#loginLayer
+{
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 10;
+	background-color: #98e6b2;
+	width: 250px;
+	padding: 10px;
+	border: #294e13 2px dashed;
+	display: none;
+}
+input[type=text], input[type=file], input[type=date], input[type=password], select, textarea
+{
+	padding: 5px 5px;
+	box-sizing: border-box;
+	border: 1px solid black;
+	background-color: #d7ecff;
+	font-size: 16px;
+}
+input[type=file]
+{
+	color: transparent;
+	width: 166px;
+}
+select option
+{
+	margin: 40px;
+	color: #fff;
+	font-size: 16px;
+	background: rgba(0,0,0,0.4);
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="loginLayer">
+	<h1>Login to Tricell</h1>
+	<form name="loginform" action="login_doit.html" onSubmit="return loginFormCheck()" method="get">
+	Employee Code: <input type="text" name="employeecode" id="employeecode" size="7" maxlength="7" />
+	<p />
+	Password: <input type="password" name="password" id="password" size="7" maxlength="255" />
+	<p />
+	<input type="submit" value="Login" onClick="hashing()" /><input type="reset" value="Reset" />
+	</form>
+</div>
+
+</body>
+
+</html>
